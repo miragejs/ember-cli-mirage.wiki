@@ -8,4 +8,5 @@ Welcome to the Ember Pretenderify Wiki!
   - [[DELETE shorthands]]
   - [Function handler](HTTP Verb function handler)
 - [[Store]]
+- [[Factories]]
 
