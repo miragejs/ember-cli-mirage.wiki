@@ -1,3 +1,5 @@
+> [Home](Home) ▸ **Store**
+
 The four verb methods (`get`, `post`, `put` and `del`) are the primary way you define routes and interact with your store. There are many shorthands available to make your server definition more succinct, and ideally most of your config will use them.
 
 You can always fall back to a function and manipulate the data in the store however you need to via the [store's api](#store).
