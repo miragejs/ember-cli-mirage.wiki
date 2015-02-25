@@ -9,7 +9,7 @@ The four verb methods (`get`, `post`, `put` and `del`) are the primary way you d
 
 You can always fall back to a function and manipulate the data in the store however you need to via the [store's api](Store).
 
- - [[Function handler]]
+ - [[HTTP Verb function handler]]
 
 Here's the full definition:
 
