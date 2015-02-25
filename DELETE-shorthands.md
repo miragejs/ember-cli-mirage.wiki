@@ -1,3 +1,5 @@
+> [Home](Home) ▸ [[HTTP Verb Methods]] ▸ **GET shorthands**
+
 Remove a single object:
 
 ```js
