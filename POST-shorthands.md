@@ -1,3 +1,5 @@
+> [Home](Home) ▸ [[HTTP Verb Methods]] ▸ **POST shorthands**
+
 Create a new object:
 
 ```js
