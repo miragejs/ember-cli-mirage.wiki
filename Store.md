@@ -4,7 +4,7 @@ Here are the store methods available to you from within your route definitions.
 
 <a name="store_findAll" href="Store#findAll">#</a> store.<b>findAll</b>(<i>type</i>)
 
-Returns the `type` models attached to the store object. Note typekey` is always singular.
+Returns the `type` models attached to the store object. Note `type` is always singular.
 
 For example if you had the following data file named `/app/pretender/data/contacts.js`
 
