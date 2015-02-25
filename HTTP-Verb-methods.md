@@ -1,4 +1,4 @@
-> [Home](Home) ▸ **Verb methods**
+> [Home](Home) ▸ **HTTP Verb methods**
 
 The four verb methods (`get`, `post`, `put` and `del`) are the primary way you define routes and interact with your store. There are many shorthands available to make your server definition more succinct, and ideally most of your config will use them.
 
