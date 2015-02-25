@@ -16,6 +16,7 @@ export default [
 
 then `store.findAll('contact')` would return the `contacts` array.
 
+<a name="store_find" href="Store#find">#</a> store.<b>find</b>(<i>type</i>, <i>id</i>)
 **store.find(type, id)**
 
 Returns a single model from the store based on the type `type` and id `id`. Note `type` is always singular, and `id` can be an int or a string, but integer ids as strings (e.g. the string `"1"`) will be treated as integers.
