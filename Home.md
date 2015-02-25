@@ -1,1 +1,4 @@
-Welcome to the ember-pretenderify wiki! 111
+Welcome to the Ember Pretenderify Wiki!
+
+- [[HTTP Verb methods]]
+- [[Store]]
