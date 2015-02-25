@@ -1,3 +1,5 @@
+> [Home](Home) ▸ [[HTTP Verb methods]] ▸ **HTTP Verb function handler**
+
 If you pass a function handler in as the second param of `get`, `post`, `put` or `del`, you can manually interact with your store and return specific data in your response.
 
 ```js
