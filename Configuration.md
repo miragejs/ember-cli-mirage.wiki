@@ -1,3 +1,4 @@
+> [Home](Home) ▸ **Configuration**
 
 There's some default configuration for your Pretender server which can all be customized. `this.pretender` in your `/pretender/config.js` file refers to the actual [`Pretender`](https://github.com/trek/pretender) instance, so any config options that work there will work here as well.
 
