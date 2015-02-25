@@ -2,7 +2,7 @@ You interact with the store using the *verb methods* (`get`, `post`, `put` and `
 
 Here are the store methods available to you from within your route definitions.
 
-## store.findAll(type)
+### store.findAll(type)
 
 Returns the `type` models attached to the store object. Note typekey` is always singular.
 
