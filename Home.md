@@ -6,5 +6,6 @@ Welcome to the Ember Pretenderify Wiki!
   - [[POST shorthands]]
   - [[PUT shorthands]]
   - [[DELETE shorthands]]
+  - [Function handler](HTTP Verb function handler)
 - [[Store]]
 
