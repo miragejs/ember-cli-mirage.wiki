@@ -1,0 +1,1 @@
+> [Home](Home) ▸ [[HTTP Verb Methods]] ▸ **GET shorthands**
