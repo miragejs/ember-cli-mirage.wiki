@@ -1,3 +1,5 @@
+> [Wiki](Home) ▸ [[API Reference]] ▸ **Store**
+
 You interact with the store using the *verb methods* (`get`, `post`, `put` and `del`) in your Pretender routes. You retrieve or modify data from the store, then return what you want for that route. 
 
 Here are the store methods available to you from within your route definitions.
