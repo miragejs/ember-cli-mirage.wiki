@@ -59,8 +59,34 @@ override them within your tests. We'll discuss how do to this next.
 Once you've defined a factory for a model, you can generate data for that model using
 server.create and server.createList from within your acceptance tests.
 
-<a name="create" href="Factories#create">#</a> server.<b>create</b>(<i>type</i>[, <i>attrs</i>])
+<a name="create" href="Factories#create">#</a> server.<b>create</b>(<i>type</i> [, <i>attrs</i>])
 
 Generates a single model, adds it to the store, and returns the data that was
-added.
+added. You can override the attributes from the factory definition with a
+hash passed in as the second parameter.
 
+Given this factory
+
+```js
+export default EP.Factory.extend({
+  name: 'Link'
+});
+```
+
+here's an example
+
+```js
+test("I can view the contacts", function() {
+  server.create('contact');
+  server.create('contact', {name: 'Zelda'});
+
+  visit('/');
+
+  andThen(function() {
+    equal(currentRouteName(), 'index');
+    equal( find('p').length, 2 );
+    equal( find('p')[0].text(), 'Link' );
+    equal( find('p')[1].text(), 'Zelda' );
+  });
+});
+```
