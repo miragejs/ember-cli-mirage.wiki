@@ -53,7 +53,7 @@ export default EP.Factory.extend({
 });
 ```
 
-You should define these attributes as the "base case" for your objects, and 
+You should define the attributes of your factory as the "base case" for your objects, and 
 override them within your tests. We'll discuss how do to this next.
 
 ## Creating objects
