@@ -61,11 +61,24 @@ server.create and server.createList from within your acceptance tests.
 
 <a name="create" href="Factories#create">#</a> server.<b>create</b>(<i>type</i> [, <i>attrs</i>])
 
-Generates a single model, adds it to the store, and returns the data that was
-added. You can override the attributes from the factory definition with a
-hash passed in as the second parameter.
+Generates a single model of type *type*, adds it to the store (giving it an id), and returns the data that was
+added.
 
-Given this factory
+```js
+test("I can view a contact's details", function() {
+  var contact = server.create('contact');
+
+  visit('/contacts/' + contact.id);
+
+  andThen(function() {
+    equal(currentRouteName(), 'contact');
+    equal( find('h1').text(), 'The contact is Link');
+  });
+});
+```
+
+You can override the attributes from the factory definition with a
+hash passed in as the second parameter. For example, if we had this factory
 
 ```js
 export default EP.Factory.extend({
@@ -73,7 +86,7 @@ export default EP.Factory.extend({
 });
 ```
 
-here's an example
+we could override the name like this:
 
 ```js
 test("I can view the contacts", function() {
@@ -87,6 +100,26 @@ test("I can view the contacts", function() {
     equal( find('p').length, 2 );
     equal( find('p')[0].text(), 'Link' );
     equal( find('p')[1].text(), 'Zelda' );
+  });
+});
+```
+
+<a name="createList" href="Factories#createList">#</a> server.<b>createList</b>(<i>type</i>, <i>amount</i> [, <i>attrs</i>])
+
+Creates *amount* models of type *type*, optionally overriding the attributes from the factory with *attrs*.
+
+Returns the array of models that were added to the store.
+
+```js
+test("I can view the contacts", function() {
+  server.createList('contact', 5);
+  var youngContacts = server.createList('contact', 5, {age: 15});
+
+  visit('/');
+
+  andThen(function() {
+    equal(currentRouteName(), 'index');
+    equal( find('p').length, 10 );
   });
 });
 ```
