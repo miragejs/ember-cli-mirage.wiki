@@ -59,7 +59,7 @@ override them within your tests. We'll discuss how do to this next.
 Once you've defined a factory for a model, you can generate data for that model using
 server.create and server.createList from within your acceptance tests.
 
-server.**create(<i>type</i>[, <i>attrs</i>])**
+<a name="create" href="Factories#create">#</a> server.<b>create</b>(<i>type</i>[, <i>attrs</i>])
 
 Generates a single model, adds it to the store, and returns the data that was
 added.
