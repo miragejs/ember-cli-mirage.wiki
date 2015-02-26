@@ -39,7 +39,7 @@ export default EP.Factory.extend({
 
 *i* here is the sequence of the contact generated. So the first contact generated (per test) would have a name of `Contact1`, the second would have a name of `Contact2`, and so on.
 
-Finally, you can also reference non-dynamic attributes (numbers or strings) via `this`:
+Finally, you can also reference static attributes (numbers or strings) within your dynamic attributes via `this`:
 
 ```js
 // tests/factories/contact.js
