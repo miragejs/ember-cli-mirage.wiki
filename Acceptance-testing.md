@@ -1,9 +1,42 @@
 > [Home](Home) ▸ **Acceptance testing**
 
-During each of your acceptance tests, a Mirage server will be instantiated, without any data. You should setup your server's data within each test. You do this via a `server` variable, which is available within your acceptance tests. `create` and `createList` are how you create data. There are some additional options available to change your server on a per-test basis.
+During each of your acceptance tests, a Mirage server will be instantiated using the config defined in `/mirage/config.js`. However, any data you may have specified under `/mirage` will not be added to Mirage's data store. This is because your tests should be atomic, and not rely on state defined elsewhere.
 
-<a name="create" href="server#create">#</a> server.<b>create</b>(<i>type</i>[, <i>attrs</i>])
+Instead, to get data into your tests, you'll define factories. That way, each test can create the data it needs (i.e. it can set up the "server state" it expects), and then assert against that data. View the [[Factories]] guides for the full factory API.
 
+Once you've defined factories, use `server.create` and `server.createList` to create data. There are also some additional methods defined below.
+
+<a name="create" href="server#create">#</a> server.<b>create</b>(<i>type</i> [, <i>attrs</i>])
+
+Create a JSON model of type *type*, add it to the data store (assigning it an id), and return the object.
+
+```js
+test("I can view a contact's details", function() {
+  var link = server.create('contact');
+
+  visit('/contacts/' + link.id);
+
+  andThen(function() {
+    equal( find('p').text(), link.name );
+  });
+});
+```
+
+Any *attrs* passed in will override those from the factory.
+
+```js
+test("I can view a contact's details", function() {
+  var link = server.create('contact');
+  var sam = server.create('contact', {name: 'Sam'});
+
+  visit('/contacts');
+
+  andThen(function() {
+    equal( find('li').length, 2 );
+    equal( find('li:last').text(), 'Sam' );
+  });
+});
+```
 <a name="createList" href="server#createList">#</a> server.<b>createList</b>(<i>type</i>, <i>amount</i>[, <i>attrs</i>])
 
 <a name="timing" href="server#timing">#</a> server.<b>timing</b>(<i>milliseconds</i>)
