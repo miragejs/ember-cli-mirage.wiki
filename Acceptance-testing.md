@@ -12,7 +12,7 @@ Create a JSON model of type *type*, add it to the data store (assigning it an id
 
 ```js
 test("I can view a contact's details", function() {
-  var link = server.create('contact');
+  var john = server.create('contact');
 
   visit('/contacts/' + link.id);
 
@@ -25,7 +25,7 @@ test("I can view a contact's details", function() {
 Any *attrs* passed in will override those from the factory.
 
 ```js
-test("I can view a contact's details", function() {
+test("I can view the contact", function() {
   var link = server.create('contact');
   var sam = server.create('contact', {name: 'Sam'});
 
@@ -38,6 +38,23 @@ test("I can view a contact's details", function() {
 });
 ```
 <a name="createList" href="server#createList">#</a> server.<b>createList</b>(<i>type</i>, <i>amount</i>[, <i>attrs</i>])
+
+Create *amount* JSON models of type *type*. *amount* is an integer. Any *attrs* passed in will override those of teh specified factory.
+
+```js
+test("I can view the contacts", function() {
+  // set up our server's state
+  var contacts = server.createList('contact', 3);
+
+  visit('/');
+
+  andThen(function() {
+    equal(currentRouteName(), 'index');
+    equal( find('li').length, 3 );
+    equal( find('li:first').text(), contacts[0].name );
+  });
+});
+```
 
 <a name="timing" href="server#timing">#</a> server.<b>timing</b>(<i>milliseconds</i>)
 
