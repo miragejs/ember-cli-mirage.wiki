@@ -7,6 +7,7 @@ Welcome to the Ember Pretenderify Wiki!
   - [[PUT shorthands]]
   - [[DELETE shorthands]]
   - [Function handler](HTTP Verb function handler)
+- [[Acceptance testing]]
 - [[Store]]
 - [[Factories]]
 
