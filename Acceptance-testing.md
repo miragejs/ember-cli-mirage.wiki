@@ -6,7 +6,7 @@ Instead, to get data into your tests, you'll define factories. That way, each te
 
 Once you've defined factories, use `server.create` and `server.createList` to create data. There are also some additional methods defined below.
 
-<a name="create" href="server#create">#</a> server.<b>create</b>(<i>type</i> [, <i>attrs</i>])
+<a name="create" href="Acceptance-testing#create">#</a> server.<b>create</b>(<i>type</i> [, <i>attrs</i>])
 
 Create a JSON model of type *type*, add it to the data store (assigning it an id), and return the object.
 
@@ -37,7 +37,7 @@ test("I can view the contact", function() {
   });
 });
 ```
-<a name="createList" href="server#createList">#</a> server.<b>createList</b>(<i>type</i>, <i>amount</i>[, <i>attrs</i>])
+<a name="createList" href="Acceptance-testing#createList">#</a> server.<b>createList</b>(<i>type</i>, <i>amount</i>[, <i>attrs</i>])
 
 Create *amount* JSON models of type *type*. *amount* is an integer. Any *attrs* passed in will override those of teh specified factory.
 
@@ -56,6 +56,6 @@ test("I can view the contacts", function() {
 });
 ```
 
-<a name="timing" href="server#timing">#</a> server.<b>timing</b>(<i>milliseconds</i>)
+<a name="timing" href="Acceptance-testing#timing">#</a> server.<b>timing</b>(<i>milliseconds</i>)
 
 Set the response time for your responses. By default, the timing parameter on your Mirage server is set to 0 for each test, regardless of what's set in your config. This is so your tests run faster. Use this to set the timing on a per-test basis, for example to test how your UI responds when a server request is taking a long time.
