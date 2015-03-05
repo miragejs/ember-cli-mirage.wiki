@@ -6,4 +6,6 @@ During each of your acceptance tests, a Mirage server will be instantiated, with
 
 <a name="createList" href="server#createList">#</a> server.<b>createList</b>(<i>type</i>, <i>amount</i>[, <i>attrs</i>])
 
-<a name="timing" href="server#timing">#</a> server.<b>timing</b>(<i>time</i>)
+<a name="timing" href="server#timing">#</a> server.<b>timing</b>(<i>milliseconds</i>)
+
+Set the response time for your responses. By default, the timing parameter on your Mirage server is set to 0 for each test, regardless of what's set in your config. This is so your tests run faster. Use this to set the timing on a per-test basis, for example to test how your UI responds when a server request is taking a long time.
