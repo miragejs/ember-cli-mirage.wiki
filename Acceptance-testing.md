@@ -61,16 +61,6 @@ test("I can view the contacts", function() {
 Set the response time for your responses. By default, the timing parameter on your Mirage server is set to 0 for each test, regardless of what's set in your config. This is so your tests run faster. Use this method to set the timing on a per-test basis, for example to test how your UI responds when a server request is taking a long time.
 
 ```js
-module('Acceptance: Slow Filtering', {
-  beforeEach: function() {
-   application = startApp();
-  },
-
-  afterEach: function() {
-    Ember.run(application, 'destroy');
-  }
-});
-
 test('it shows a loading message when the response is more than 5 seconds', function() {
    server.createList('post', 21);
    server.timing = 1000;
