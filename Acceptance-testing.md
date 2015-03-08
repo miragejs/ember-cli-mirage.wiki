@@ -88,7 +88,7 @@ test("An error message shows when the server responds with a 404", function() {
   visit('/');
 
   andThen(function() {
-    ok( find('.error').text().match('error') );
+    ok( find('.error').text().match('There was an error. Try again?') );
   });
 });
 ```
