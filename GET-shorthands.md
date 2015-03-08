@@ -13,7 +13,7 @@ this.get('/contacts', 'users');
 Return multiple collections:
 
 ```js
-// Note this is everything you have in your store for these models
+// Note this is everything you have in your database for these models
 this.get('/', ['photos', 'articles']);
 ```
 
