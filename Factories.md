@@ -6,7 +6,9 @@ Define factories by creating files under `/tests/factories/some-factory.js`. The
 
 Factories have attributes, and you create objects from factory definitions using `create` and `createList`.
 
-## Attributes
+## Defining factories
+
+### Attributes
 
 Attributes can be static (strings and numbers) or dyanmic (a function).
 
@@ -14,9 +16,9 @@ Here are some static attributes:
 
 ```js
 // tests/factories/contact.js
-import EP from 'ember-pretenderify';
+import Mirage from 'ember-cli-mirage';
 
-export default EP.Factory.extend({
+export default Mirage.Factory.extend({
   name: 'Link',
   age: 563
 });
@@ -28,9 +30,9 @@ For dynamic properties, use a function:
 
 ```js
 // tests/factories/contact.js
-import EP from 'ember-pretenderify';
+import Mirage from 'ember-cli-mirage';
 
-export default EP.Factory.extend({
+export default Mirage.Factory.extend({
   name: function(i) {
     return 'Contact' + i
   }
@@ -43,9 +45,9 @@ Finally, you can also reference static attributes (numbers or strings) within yo
 
 ```js
 // tests/factories/contact.js
-import EP from 'ember-pretenderify';
+import Mirage from 'ember-cli-mirage';
 
-export default EP.Factory.extend({
+export default Mirage.Factory.extend({
   age: 18,
   is_admin: function(i) {
     return this.age > 30;
@@ -55,6 +57,26 @@ export default EP.Factory.extend({
 
 You should define the attributes of your factory as the "base case" for your objects, and 
 override them within your tests. We'll discuss how do to this next.
+
+### Extending factories
+
+You can extend your own factories.
+
+```js
+// tests/factories/human.js
+import Mirage from 'ember-cli-mirage';
+
+export default Mirage.Factory.extend({
+  species: 'homo sapiens'
+});
+
+// tests/factories/man.js
+import Human from './human';
+
+export default Human.extend({
+  gender: 'male'
+});
+```
 
 ## Creating objects
 
@@ -83,7 +105,7 @@ You can override the attributes from the factory definition with a
 hash passed in as the second parameter. For example, if we had this factory
 
 ```js
-export default EP.Factory.extend({
+export default Mirage.Factory.extend({
   name: 'Link'
 });
 ```
