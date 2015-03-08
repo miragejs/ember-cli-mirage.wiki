@@ -70,3 +70,5 @@ test('it shows a loading message when the response is more than 5 seconds', func
    });
 });
 ```
+
+<a name="verbs" href="Acceptance-testing#verbs">#</a> server.[<b>get</b> | <b>post</b> | <b>put</b> | <b>del</b>]
