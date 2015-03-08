@@ -1,8 +1,14 @@
 > [Home](Home) ▸ **Database**
 
-You interact with the database using the *verb methods* (`get`, `post`, `put` and `del`) in your Mirage routes. You retrieve or modify data from the database, then return what you want for that route. 
+Your Mirage server has a database which you interact with via the *verb methods* (`get`, `post`, `put` and `del`) in your routes. You retrieve or modify data from the database, then return what you want for that route.
+
+The API is inspired by MongoDB.
 
 Here are the database methods available to you from within your route definitions.
+
+<a name="addCollection" href="Database#addCollection">#</a> db.<b>addCollection</b>(<i>name</i>)
+
+Add an empty collection named *name* to your database. Typically you won't need to do this manually, since any factories and fixtures you've defined will do this automatically.
 
 <a name="collection" href="Database#collection">#</a> db.<b><i>collection</i></b>
 
