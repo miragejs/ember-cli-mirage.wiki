@@ -73,7 +73,7 @@ test('it shows a loading message when the response is more than 5 seconds', func
 });
 ```
 
-<a name="verb" href="Acceptance-testing#verb">#</a> server.<b>verb</b>
+<a name="verb" href="Acceptance-testing#verb">#</a> server.<b><i>verb</i></b>
 
 This lets you define a new Mirage route from within your test. *verb* is either get, post, put or del, and the API is identical to the [[HTTP Verb methods]] you use from your main config.
 
