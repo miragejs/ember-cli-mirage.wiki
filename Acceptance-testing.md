@@ -71,4 +71,18 @@ test('it shows a loading message when the response is more than 5 seconds', func
 });
 ```
 
-<a name="verbs" href="Acceptance-testing#verbs">#</a> server.[<b>get</b> | <b>post</b> | <b>put</b> | <b>del</b>]
+<a name="verb" href="Acceptance-testing#verb">#</a> server.<b>verb</b>
+
+Define a server route. You should typically define all Mirage routes in `/mirage/config.js`, but there are times where you may want to alter the response to a request, e.g. to test how your UI responds to an error.
+
+```js
+test("An error message shows when the server responds with a 404", function() {
+  server.get('/contacts', null, 404);
+
+  visit('/');
+
+  andThen(function() {
+    ok( find('.error').text().match('error') );
+  });
+});
+```
