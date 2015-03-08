@@ -26,13 +26,13 @@ then `db.contacts` would return this array.
 
 <a name="find" href="Database#find">#</a> db.collection.<b>find</b>(<i>id</i>)
 
-Returns a single record from the *collection* whose id is `id`. Note `id` can be an int or a string, but integer ids as strings (e.g. the string `"1"`) will be treated as integers.
+Returns a single record from the *collection* whose id is *id*. Note *id* can be an int or a string, but integer ids as strings (e.g. the string "1") will be treated as integers.
 
 For example, given the above contacts in the database, `db.contacts.find(2)` would return `{id: 2, name: 'Ryan'}`.
 
 <a name="where" href="Database#where">#</a> db.collection.<b>where</b>(<i>query</i>)
 
-Returns an array of models from *collection* that match the key-value pairs in the `query` object. `query` is a POJO.
+Returns an array of models from *collection* that match the key-value pairs in the *query* object. *query* is a POJO.
 
 For example, given the above contacts in the database, `db.contacts.query({name: 'Ryan'})` would return `[{id: 2, name: 'Ryan'}]`.
 
