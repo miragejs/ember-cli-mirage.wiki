@@ -12,7 +12,7 @@ Add an empty collection named *name* to your database. Typically you won't need 
 
 <a name="collection" href="Database#collection">#</a> db.<b><i>collection</i></b>
 
-Returns the *collection* attached to the database object. Note `type` is always singular.
+Returns the *collection* attached to the database object.
 
 For example if you had the following data file named `/app/mirage/fixtures/contacts.js`
 
