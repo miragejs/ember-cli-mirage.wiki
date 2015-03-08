@@ -1,23 +1,23 @@
 > [Home](Home) ▸ [[HTTP Verb methods]] ▸ **HTTP Verb function handler**
 
-If you pass a function handler in as the second param of `get`, `post`, `put` or `del`, you can manually interact with your store and return specific data in your response.
+If you pass a function handler in as the second param of `get`, `post`, `put` or `del`, you can manually interact with your database and return specific data in your response.
 
 ```js
-this.get('/contacts', function(store, request) {
+this.get('/contacts', function(db, request) {
   // do work, return data
 });
 ```
 
-The handler takes two parameters, *store*, your Pretender server's store, and *request*, which is the Pretender request object (which is the XMLHttpRequest instance that initiated the request, plus some additional data like `params`).
+The handler takes two parameters, *db*, your Mirage server's db, and *request*, which is the Pretender request object (which is the XMLHttpRequest instance that initiated the request, plus some additional data like `params`).
 
-Consult the [store's API](Store) for how to interact with the store, or check out some examples:
+Consult the [database's API](Database) for how to interact with the db, or check out some examples:
 
 ```js
 /*
   Return a collection
 */
-this.get('/contacts', function(store) {
-  var contacts = store.findAll('contact');
+this.get('/contacts', function(db) {
+  var contacts = db.contacts;
   return {
     contacts: contacts
   }:
@@ -26,9 +26,9 @@ this.get('/contacts', function(store) {
 /*
   Return a collection with related models
 */
-this.get('/contacts', function(store) {
-  var contacts = store.findAll('contact');
-  var addresses = store.findAll('address');
+this.get('/contacts', function(db) {
+  var contacts = db.contacts;
+  var addresses = db.addresses;
 
   // But we only want the related addresses, so...
   var contactIds = contacts
@@ -45,9 +45,9 @@ this.get('/contacts', function(store) {
 /*
   Return multiple collections.
 */
-this.get('/', function(store, request) {
-  var photos = store.findAll('photo');
-  var articles = store.findAll('article');
+this.get('/', function(db, request) {
+  var photos = db.photos;
+  var articles = db.articles;
 
   return {
     photos: photos,
@@ -58,9 +58,9 @@ this.get('/', function(store, request) {
 /*
   Return a single object
 */
-this.get('/contacts/:id', function(store, request) {
+this.get('/contacts/:id', function(db, request) {
   var contactId = request.params.id;
-  var contact = store.find('contact', contactId);
+  var contact = db.contacts.find(contactId);
 
   return {
     contact: contact
@@ -70,11 +70,10 @@ this.get('/contacts/:id', function(store, request) {
 /*
   Return a single object with related models
 */
-this.get('/contacts/:id', function(store, request) {
+this.get('/contacts/:id', function(db, request) {
   var contactId = request.params.id;
-  var contact = store.find('contact', contactId);
-  var addresses = store.findAll('address')
-    .filterBy('contact_id', contactId);
+  var contact = db.contacts.find(contactId);
+  var addresses = db.addresses.filterBy('contact_id', contactId);
 
   return {
     contact: contact,
@@ -85,9 +84,9 @@ this.get('/contacts/:id', function(store, request) {
 /*
   Create a new object
 */
-this.post('/contacts', function(store, request) {
+this.post('/contacts', function(db, request) {
   var attrs = JSON.parse(request.requestBody);
-  var newContact = store.push('contact', attrs); // gets an id
+  var newContact = db.contacts.insert(attrs); // gets an id
 
   return {
     contact: newContact
@@ -95,14 +94,13 @@ this.post('/contacts', function(store, request) {
 });
 
 /*
-  Update an object in the store.
+  Update an object in the db.
 */
-this.put('/contacts/:id', function(store, request) {
-  var id = request.params.id;
+this.put('/contacts/:id', function(db, request) {
+  var id = +request.params.id;
   var attrs = JSON.parse(request.requestBody);
-  attrs.id = +id;
 
-  store.push('contact', attrs);
+  db.contacts.update(id, attrs);
   return {
     contact: attrs
   };
@@ -111,10 +109,10 @@ this.put('/contacts/:id', function(store, request) {
 /*
   Remove a single object
 */
-this.del('/contacts/:id', function(store, request) {
+this.del('/contacts/:id', function(db, request) {
   var contactId = request.params.id;
 
-  store.remove('contact', contactId);
+  db.contacts.remove(contactId);
 
   return {};
 });
@@ -122,11 +120,11 @@ this.del('/contacts/:id', function(store, request) {
 /*
   Remove a single object + related models
 */
-this.del('/contacts/:id', function(store, request) {
+this.del('/contacts/:id', function(db, request) {
   var contactId = request.params.id;
 
-  store.remove('contact', contactId);
-  store.removeQuery('address', {contact_id: contactId});
+  db.contacts.remove(contactId);
+  db.addresses.remove({contact_id: contactId});
 
   return {};
 });
