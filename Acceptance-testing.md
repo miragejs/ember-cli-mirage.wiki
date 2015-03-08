@@ -1,6 +1,6 @@
 > [Home](Home) ▸ **Acceptance testing**
 
-During each of your acceptance tests, a Mirage server will be instantiated using the config defined in `/mirage/config.js`. However, any data you may have specified under `/mirage` will not be added to Mirage's data store. This is because your tests should be atomic, and not rely on state defined elsewhere.
+During each of your acceptance tests, a Mirage server will be instantiated using the config defined in `/mirage/config.js`. However, any data you may have specified under `/mirage` will not be added to Mirage's database. This is because your tests should be atomic, and not rely on state defined elsewhere.
 
 Instead, to get data into your tests, you'll define factories. That way, each test can create the data it needs (i.e. it can set up the "server state" it expects), and then assert against that data. View the [[Factories]] guides for the full factory API.
 
@@ -8,7 +8,7 @@ Once you've defined factories, use `server.create` and `server.createList` to cr
 
 <a name="create" href="Acceptance-testing#create">#</a> server.<b>create</b>(<i>type</i> [, <i>attrs</i>])
 
-Create a JSON model of type *type*, add it to the data store (assigning it an id), and return the object.
+Create a JSON model of type *type*, add it to the database (assigning it an id), and return the object.
 
 ```js
 test("I can view a contact's details", function() {
