@@ -42,10 +42,10 @@ Updates one or more records in *collection*.
 
 If *attrs* is the only arg present, updates all records in the collection according to the key-value pairs in *attrs*.
 
-If *target* is present, restricts updates to those that match *target*. If *target* is a number or string, finds a single record whose id is *target* to update. If *target* is a POJO, queries *collection* for records that match the key-value pairs in *target*, and updates their *attrs* (i.e. target acts as a query).
+If *target* is present, restricts updates to those that match *target*. If *target* is a number or string, finds a single record whose id is *target* to update. If *target* is a POJO, queries *collection* for records that match the key-value pairs in *target*, and updates their *attrs*.
 
 <a name="remove" href="Database#remove">#</a> db.collection.<b>remove</b>(<i>target</i>)
 
 Removes one or more records in *collection*.
 
-If *target* is undefined, removes all records. If *target* is a number or string, removes a single record using *target* as id. If *target* is a POJO, removes records that match the key-value pairs in *target* (i.e. targets acts as a query).
+If *target* is undefined, removes all records. If *target* is a number or string, removes a single record using *target* as id. If *target* is a POJO, queries *collection* for records that match the key-value pairs in *target*, and removes them from the collection.
