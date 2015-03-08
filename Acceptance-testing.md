@@ -75,7 +75,7 @@ test('it shows a loading message when the response is more than 5 seconds', func
 
 <a name="verb" href="Acceptance-testing#verb">#</a> server.<b>verb</b>
 
-This lets you define a new server route from within your test. *verb* is either get, post, put or del, and the API is identical to the [[HTTP Verb methods]] you use from your main config.
+This lets you define a new Mirage route from within your test. *verb* is either get, post, put or del, and the API is identical to the [[HTTP Verb methods]] you use from your main config.
 
 In general, all your Mirage routes will be defined in `/mirage/config.js`, but there are times where you may want to alter a route from within a test, e.g. to test how your UI responds to an error.
 
