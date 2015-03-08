@@ -8,7 +8,7 @@ Here are the database methods available to you from within your route definition
 
 <a name="addCollection" href="Database#addCollection">#</a> db.<b>addCollection</b>(<i>name</i>)
 
-Add an empty collection named *name* to your database. Typically you won't need to do this manually, since any factories and fixtures you've defined will do this automatically.
+Add an empty collection named *name* to your database. Typically you won't need to do this manually, since any factories and fixtures you've defined will do this automatically when they're imported.
 
 <a name="collection" href="Database#collection">#</a> db.<b><i>collection</i></b>
 
