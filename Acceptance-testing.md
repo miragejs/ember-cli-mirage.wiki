@@ -68,7 +68,7 @@ test('it shows a loading message when the response is more than 5 seconds', func
    server.timing = 1000;
 
    andThen(function() {
-     // Some test
+     ok( find('.timeout').text().match('The server seems to be taking a while to respond. Try again?') );
    });
 });
 ```
