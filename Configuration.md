@@ -1,5 +1,13 @@
 > [Home](Home) ▸ **Configuration**
 
+Your Mirage server's configuration. Setup your routes and various config options.
+
+**routes**
+
+See [[HTTP Verb Methods]] for details on defining routes.
+
+**options**
+
 There's some default configuration for your Pretender server which can all be customized. `this.pretender` in your `/pretender/config.js` file refers to the actual [`Pretender`](https://github.com/trek/pretender) instance, so any config options that work there will work here as well.
 
 **prepareBody**
