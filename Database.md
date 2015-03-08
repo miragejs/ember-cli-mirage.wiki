@@ -1,6 +1,6 @@
 > [Home](Home) ▸ **Database**
 
-You interact with the database using the *verb methods* (`get`, `post`, `put` and `del`) in your Pretender routes. You retrieve or modify data from the database, then return what you want for that route. 
+You interact with the database using the *verb methods* (`get`, `post`, `put` and `del`) in your Mirage routes. You retrieve or modify data from the database, then return what you want for that route. 
 
 Here are the database methods available to you from within your route definitions.
 
