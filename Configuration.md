@@ -51,7 +51,7 @@ By default, your Pretender server will run in test mode, and in development mode
 ```js
 // config/environment.js
 ...
-ENV['ember-pretenderify'] = {
+ENV['ember-cli-mirage'] = {
   force: true
 }
 ```
