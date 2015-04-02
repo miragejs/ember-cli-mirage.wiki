@@ -2,7 +2,7 @@
 
 Factories are used in your tests. Their purpose is to make it easy to populate your Mirage server's database with data. So whenever you generate an object via a factory, it will automatically get added to the db, and thus get an `id` assigned to it.
 
-Define factories by creating files under `/tests/factories/some-factory.js`. The name of the factory, which you reference in your tests, is determined by the filename.
+Define factories by creating files under `/mirage/factories/some-factory.js`. The name of the factory, which you reference in your tests, is determined by the filename.
 
 Factories have attributes, and you create objects from factory definitions using `create` and `createList`.
 
@@ -15,7 +15,7 @@ Attributes can be static (strings and numbers) or dyanmic (a function).
 Here are some static attributes:
 
 ```js
-// tests/factories/contact.js
+// mirage/factories/contact.js
 import Mirage from 'ember-cli-mirage';
 
 export default Mirage.Factory.extend({
@@ -29,7 +29,7 @@ Each time this factory is used to create an object, it will have a `name` proper
 For dynamic properties, use a function:
 
 ```js
-// tests/factories/contact.js
+// mirage/factories/contact.js
 import Mirage from 'ember-cli-mirage';
 
 export default Mirage.Factory.extend({
@@ -44,7 +44,7 @@ export default Mirage.Factory.extend({
 Finally, you can also reference static attributes (numbers or strings) within your dynamic attributes via `this`:
 
 ```js
-// tests/factories/contact.js
+// mirage/factories/contact.js
 import Mirage from 'ember-cli-mirage';
 
 export default Mirage.Factory.extend({
@@ -63,14 +63,14 @@ override them within your tests. We'll discuss how do to this next.
 You can extend your own factories.
 
 ```js
-// tests/factories/human.js
+// mirage/factories/human.js
 import Mirage from 'ember-cli-mirage';
 
 export default Mirage.Factory.extend({
   species: 'homo sapiens'
 });
 
-// tests/factories/man.js
+// mirage/factories/man.js
 import Human from './human';
 
 export default Human.extend({
