@@ -48,7 +48,7 @@ export default function() {
 
 By default, your Mirage server will run in test mode, and in development mode as long as the `--proxy` option isn't passed. To change this default behavior, set `enabled` to either true or false in your ENV config.
 
-For example, to enable in production:
+For example, to enable in production (e.g. to share a working prototype before your server is ready):
 
 ```js
 // config/environment.js
@@ -62,5 +62,12 @@ if (environment === 'production') {
 
 or to disable in development
 
-
-This is useful to be able to share a working prototype (built with `--environment production`) before a server is ready, for instance.
+```js
+// config/environment.js
+...
+if (environment === 'development') {
+  ENV['ember-cli-mirage'] = {
+    enabled: false
+  }
+}
+```
