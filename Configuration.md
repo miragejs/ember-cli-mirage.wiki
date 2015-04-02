@@ -8,7 +8,7 @@ See [[HTTP Verb Methods]] for details on defining routes.
 
 **options**
 
-There's some default configuration for your Pretender server which can all be customized. `this.pretender` in your `/mirage/config.js` file refers to the actual [`Pretender`](https://github.com/trek/pretender) instance, so any config options that work there will work here as well.
+There's some default configuration for your Mirage server which can all be customized. `this.pretender` in your `/mirage/config.js` file refers to the actual [`Pretender`](https://github.com/trek/pretender) instance, so any config options that work there will work here as well.
 
 **prepareBody**
 
@@ -44,16 +44,23 @@ export default function() {
 
 **Environment options**
 
-*force*
+*enabled*
 
-By default, your Pretender server will run in test mode, and in development mode as long as the `--proxy` option isn't passed. You can force your server to run in other environments (e.g. production) with an ENV var:
+By default, your Mirage server will run in test mode, and in development mode as long as the `--proxy` option isn't passed. To change this default behavior, set `enabled` to either true or false in your ENV config.
+
+For example, to enable in production:
 
 ```js
 // config/environment.js
 ...
-ENV['ember-cli-mirage'] = {
-  force: true
+if (environment === 'production') {
+  ENV['ember-cli-mirage'] = {
+    enabled: true
+  }
 }
 ```
+
+or to disable in development
+
 
 This is useful to be able to share a working prototype (built with `--environment production`) before a server is ready, for instance.
