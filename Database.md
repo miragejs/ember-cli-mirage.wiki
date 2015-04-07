@@ -6,9 +6,9 @@ The API is inspired by MongoDB.
 
 Here are the database methods available to you from within your route definitions.
 
-<a name="addCollection" href="Database#addCollection">#</a> db.<b>addCollection</b>(<i>name</i>)
+<a name="createCollection" href="Database#createCollection">#</a> db.<b>createCollection</b>(<i>name</i>)
 
-Add an empty collection named *name* to your database. Typically you won't need to do this manually, since any factories and fixtures you've defined will do this automatically when they're imported.
+Add an empty collection named *name* to your database. Typically you won't need to do this manually, since any factories and fixtures you've defined will be created automatically when they're imported.
 
 <a name="collection" href="Database#collection">#</a> db.<b><i>collection</i></b>
 
@@ -23,6 +23,10 @@ export default [
 ```
 
 then `db.contacts` would return this array.
+
+<a name="insert" href="Database#insert">#</a> db.collection.<b>insert</b>(<i>data</i>)
+
+Inserts *data* into the collection, where *data* is either an object or an array of objects.
 
 <a name="find" href="Database#find">#</a> db.collection.<b>find</b>(<i>id</i>)
 
