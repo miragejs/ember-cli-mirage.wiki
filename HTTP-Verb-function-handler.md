@@ -130,7 +130,7 @@ this.del('/contacts/:id', function(db, request) {
 });
 ```
 
-## Dynamic status codes and HTTP headers
+### Dynamic status codes and HTTP headers
 
 You can also customize the response code and HTTP headers by using the `Mirage.Response` object. Be sure to import `Mirage` into your `/mirage/config.js` file, and use the following:
 
