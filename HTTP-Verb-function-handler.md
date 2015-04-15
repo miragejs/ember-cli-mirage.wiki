@@ -128,3 +128,18 @@ this.del('/contacts/:id', function(db, request) {
 
   return {};
 });
+
+You can also customize the response code and HTTP headers by using the `Mirage.Response` object. Be sure to import `Mirage` into your `/mirage/config.js` file, and use the following:
+
+```js
+// mirage/config.js
+import Mirage from 'ember-cli-mirage';
+
+export default function() {
+
+  this.get('/blah', function() {
+    return new Mirage.Response(202, {some: 'header'}, {some: 'data'});
+  });
+
+}
+```
