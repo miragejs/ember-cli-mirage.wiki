@@ -1,6 +1,8 @@
 > [Home](Home) ▸ **Acceptance testing**
 
-During each of your acceptance tests, a Mirage server will be instantiated using the config defined in `/mirage/config.js`. However, any data you may have specified under `/mirage` will not be added to Mirage's database. This is because your tests should be atomic, and not rely on state defined elsewhere.
+During each of your acceptance tests, a Mirage server will be instantiated using the config defined in `/mirage/config.js`. However, any data you may have specified under `/mirage/fixtures` will not be added to Mirage's database. This is because your tests should be atomic, and not rely on state defined elsewhere.
+
+> Note: For now, since factory relationships haven't landed yet, if you prefer to just use fixtures in your tests, delete the /mirage/factories directory. The fixtures under /mirage/fixtures will then load during testing, and you can use those as a starting point, and modify your db data via server.db in your tests. Once factories are fleshed out, this will most likely be discouraged.
 
 Instead, to get data into your tests, you'll define factories. That way, each test can create the data it needs (i.e. it can set up the "server state" it expects), and then assert against that data. View the [[Factories]] guides for the full factory API.
 
