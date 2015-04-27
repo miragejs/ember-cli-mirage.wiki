@@ -28,7 +28,7 @@ Any *attrs* passed in will override those from the factory.
 
 ```js
 test("I can view the contact", function() {
-  var link = server.create('contact');
+  var john = server.create('contact');
   var sam = server.create('contact', {name: 'Sam'});
 
   visit('/contacts');
