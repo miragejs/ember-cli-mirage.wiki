@@ -41,11 +41,10 @@ test("I can view the contact", function() {
 ```
 <a name="createList" href="Acceptance-testing#createList">#</a> server.<b>createList</b>(<i>type</i>, <i>amount</i>[, <i>attrs</i>])
 
-Create *amount* JSON models of type *type*. *amount* is an integer. Any *attrs* passed in will override those of teh specified factory.
+Create *amount* JSON models of type *type*. *amount* is an integer. Any *attrs* passed in will override those of the specified factory.
 
 ```js
 test("I can view the contacts", function() {
-  // set up our server's state
   var contacts = server.createList('contact', 3);
 
   visit('/');
