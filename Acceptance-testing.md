@@ -65,8 +65,10 @@ The new server timing is only in effect for the life of this test.
 
 ```js
 test('it shows a loading message when the response is more than 5 seconds', function() {
-   server.createList('post', 21);
+   server.createList('post', 10);
    server.timing = 1000;
+
+   visit('/posts');
 
    andThen(function() {
      ok( find('.timeout').text().match('The server seems slow. Try again?') );
