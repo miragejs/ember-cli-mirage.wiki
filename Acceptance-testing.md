@@ -86,12 +86,14 @@ The new route definition is only in effect for the life of this test.
 
 ```js
 test("An error message shows when the server responds with a 404", function() {
-  server.get('/contacts', { error: 'text cannot be blank' }, 404);
+  server.post('/contacts', { error: 'text cannot be blank' }, 404);
 
   visit('/');
+  fillIn('input', '');
+  click('a:contains(Save)');
 
   andThen(function() {
-    ok( find('.error').text().match('There was an error. Try again?') );
+    ok( find('.error').text().match('There was an error.') );
   });
 });
 ```
