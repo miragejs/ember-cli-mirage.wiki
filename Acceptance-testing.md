@@ -16,10 +16,10 @@ Create a JSON model of type *type*, add it to the database (assigning it an id),
 test("I can view a contact's details", function() {
   var john = server.create('contact');
 
-  visit('/contacts/' + link.id);
+  visit('/contacts/' + john.id);
 
   andThen(function() {
-    equal( find('p').text(), link.name );
+    equal( find('p').text(), john.name );
   });
 });
 ```
