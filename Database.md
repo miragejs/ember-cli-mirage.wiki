@@ -30,7 +30,7 @@ Inserts *data* into the collection, where *data* is either an object or an array
 
 <a name="find" href="Database#find">#</a> db.collection.<b>find</b>(<i>ids</i>)
 
-Returns a single record (or array of records) from the *collection* whose id is *id* (whose ids are *ids*, an array of ids). Note *id* can be an int or a string (or array of ints or strings), but integer ids as strings (e.g. the string "1") will be treated as integers.
+Returns a single record from the *collection* whose id is *id*, or an array of records whose ids are *ids*, an array of ids. Note each *id* can be an int or a string, but integer ids as strings (e.g. the string "1") will be treated as integers.
 
 For example, given the above contacts in the database, `db.contacts.find(2)` would return `{id: 2, name: 'Ryan'}`, and `db.contacts.find([1, 2])` would return `[{id: 1, name: 'Sam'}, {id: 2, name: 'Ryan'}]`.
 
