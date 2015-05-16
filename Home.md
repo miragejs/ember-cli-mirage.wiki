@@ -1,1 +1,1 @@
- 
+You now find documentation at https://ember-cli-mirage.com!
