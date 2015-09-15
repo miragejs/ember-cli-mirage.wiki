@@ -71,3 +71,30 @@ Notes from 9/15/15 brainstorm on Route Handler, Server, Controller, ConfigReader
       });
   }
 ```
+
+Encapsulate this logic in RouteHandler:
+
+```js
+  _defineRouteHandlerHelpers() {
+    [['get'], ['post'], ['put'], ['delete', 'del'], ['patch']]
+      .forEach(([verb, alias]) => {
+        this[verb] = (path, f) => {
+
+          standardF = this.configReader.read(path, f);
+
+          let handler = new RouteHandler(this, verb, options);
+          this.pretender[verb](path, handler.handle.bind(handler));
+            // return handler.handle(request);
+            // let returnVal = f(this.schema, request);
+            // mirageResponse = this.toMirageResponse(returnVal);
+            // mirageResponse = this.serialize(mirageResponse);
+
+            // return mirageResponse.toRackResponse();
+          // });
+
+        };
+
+        if (alias) { this[alias] = this[verb]; }
+      });
+  }
+```
